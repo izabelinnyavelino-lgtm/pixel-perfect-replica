@@ -175,3 +175,11 @@
     font-feature-settings: "tnum", "cv11";
   }
 }
+
+.hc-table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
+.hc-table th { position: sticky; top: 0; z-index: 10; background: var(--muted); color: var(--muted-foreground); text-align: left; font-size: 0.6875rem; font-weight: 600; padding: 11px 13px; white-space: nowrap; }
+.hc-table td { border-top: 1px solid var(--border); padding: 11px 13px; }
+.hc-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.hc-table tbody tr:hover { background: color-mix(in oklch, var(--primary) 3%, var(--card)); }
+.hc-table td:first-child { min-width: 180px; }
+@media print { aside, header, button, [data-sidebar] { display: none !important; } main { padding: 0 !important; } .hc-table { font-size: 8px; } }
