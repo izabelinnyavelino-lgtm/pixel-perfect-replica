@@ -1,5 +1,20 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797363036386,
+      "tag": "0000_estrutura_inicial_headcount",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797363234198,
+      "tag": "0001_fluxo_vinculo_posicoes_e_demo",
+      "breakpoints": true
+    }
+  ]
 }
