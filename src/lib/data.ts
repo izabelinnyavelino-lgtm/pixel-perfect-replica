@@ -42,7 +42,7 @@ export async function buscarTudo<T>(
     if (error) throw new Error(error.message);
     const linhas = (data ?? []) as unknown as T[];
     saida.push(...linhas);
-    if (linhas.length < 1000) break;
+    if (linhas.length === 0) break;
     de += linhas.length;
   }
   return saida;

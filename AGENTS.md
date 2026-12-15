@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- TanStack Start routes under `_authenticated` use a client-only Cloud Auth gate; private operations use RLS or authenticated server functions so the UI gate is never the security boundary.
+- `src/lib/hc.ts` contains pure headcount and scenario calculations with rule tests in `src/test/hc.test.ts`; no store or role may net another unit's deficit against its excess.
+- Domain views live in `src/components/app` and each module has its own file route; shared filters and shell cover all modules.
+- Budget rows are individual positions linked to a version; only RPC approval changes version status to protect approved budgets.
+- The Sólides token stays in server secrets; unverified payloads are never written to the employee base, avoiding fabricated field mappings.
+- Demo records are explicitly marked and removable, never treated as imported real employees.

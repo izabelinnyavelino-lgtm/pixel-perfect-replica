@@ -24,6 +24,7 @@ import { Route as AuthenticatedOrcamentoRouteImport } from './routes/_authentica
 import { Route as AuthenticatedRelatoriosRouteImport } from './routes/_authenticated/relatorios'
 import { Route as AuthenticatedSimuladorRouteImport } from './routes/_authenticated/simulador'
 import { Route as AuthenticatedVagasRouteImport } from './routes/_authenticated/vagas'
+import { Route as ApiPublicSolidesSyncRouteImport } from './routes/api.public.solides-sync'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -102,6 +103,11 @@ const AuthenticatedVagasRoute = AuthenticatedVagasRouteImport.update({
   path: '/vagas',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiPublicSolidesSyncRoute = ApiPublicSolidesSyncRouteImport.update({
+  id: '/api/public/solides-sync',
+  path: '/api/public/solides-sync',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -118,6 +124,7 @@ export interface FileRoutesByFullPath {
   '/relatorios': typeof AuthenticatedRelatoriosRoute
   '/simulador': typeof AuthenticatedSimuladorRoute
   '/vagas': typeof AuthenticatedVagasRoute
+  '/api/public/solides-sync': typeof ApiPublicSolidesSyncRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -134,6 +141,7 @@ export interface FileRoutesByTo {
   '/relatorios': typeof AuthenticatedRelatoriosRoute
   '/simulador': typeof AuthenticatedSimuladorRoute
   '/vagas': typeof AuthenticatedVagasRoute
+  '/api/public/solides-sync': typeof ApiPublicSolidesSyncRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -152,6 +160,7 @@ export interface FileRoutesById {
   '/_authenticated/relatorios': typeof AuthenticatedRelatoriosRoute
   '/_authenticated/simulador': typeof AuthenticatedSimuladorRoute
   '/_authenticated/vagas': typeof AuthenticatedVagasRoute
+  '/api/public/solides-sync': typeof ApiPublicSolidesSyncRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -170,6 +179,7 @@ export interface FileRouteTypes {
     | '/relatorios'
     | '/simulador'
     | '/vagas'
+    | '/api/public/solides-sync'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -186,6 +196,7 @@ export interface FileRouteTypes {
     | '/relatorios'
     | '/simulador'
     | '/vagas'
+    | '/api/public/solides-sync'
   id:
     | '__root__'
     | '/'
@@ -203,6 +214,7 @@ export interface FileRouteTypes {
     | '/_authenticated/relatorios'
     | '/_authenticated/simulador'
     | '/_authenticated/vagas'
+    | '/api/public/solides-sync'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -210,6 +222,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  ApiPublicSolidesSyncRoute: typeof ApiPublicSolidesSyncRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -319,6 +332,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedVagasRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/solides-sync': {
+      id: '/api/public/solides-sync'
+      path: '/api/public/solides-sync'
+      fullPath: '/api/public/solides-sync'
+      preLoaderRoute: typeof ApiPublicSolidesSyncRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -358,6 +378,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  ApiPublicSolidesSyncRoute: ApiPublicSolidesSyncRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
