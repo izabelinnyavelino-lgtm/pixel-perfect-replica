@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   aplicarCenario,
   calcularLinhas,
+  fechamentoMensal,
   ocupacao,
   planejarSincronizacao,
   statusDe,
@@ -175,4 +176,10 @@ describe("Regras de Headcount", () => {
     expect(segunda.inserir).toHaveLength(0);
     expect(segunda.atualizar).toHaveLength(2);
   });
+});
+
+it("evolução mensal usa o último retrato do mês, sem somar dias diferentes", () => {
+  const resultado=fechamentoMensal([{data:"2026-10-01",ativo:20},{data:"2026-10-31",ativo:22},{data:"2026-10-31",ativo:10},{data:"2026-11-30",ativo:33}]);
+  expect(resultado.filter((h) => h.data.startsWith("2026-10")).reduce((n,h) => n+h.ativo,0)).toBe(32);
+  expect(resultado.filter((h) => h.data.startsWith("2026-11")).reduce((n,h) => n+h.ativo,0)).toBe(33);
 });

@@ -36,3 +36,5 @@ use the editor.
 - Budget rows are individual positions linked to a version; only RPC approval changes version status to protect approved budgets.
 - The Sólides token stays in server secrets; unverified payloads are never written to the employee base, avoiding fabricated field mappings.
 - Demo records are explicitly marked and removable, never treated as imported real employees.
+- Shared filters are URL search state on the authenticated layout so filtered views remain reproducible and shareable.
+- New accounts get no app role; an explicitly designated administrator must be provisioned before any private data is accessible.

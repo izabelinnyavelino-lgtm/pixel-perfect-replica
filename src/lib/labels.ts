@@ -133,7 +133,8 @@ export function tempoEmpresa(admissao: string | null | undefined, fim?: string |
 
 export function msgErro(e: unknown): string {
   if (e instanceof Error) return e.message;
-  if (e && typeof e === "object" && "message" in e && typeof e.message === "string") return e.message;
+  if (e && typeof e === "object" && "message" in e && typeof e.message === "string")
+    return e.message;
   return "Não foi possível concluir a operação.";
 }
 

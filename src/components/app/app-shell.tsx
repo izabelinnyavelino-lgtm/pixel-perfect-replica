@@ -51,9 +51,19 @@ const MENU = [
   { to: "/vagas", label: "Gestão de Vagas", icon: Briefcase, papeis: null },
   { to: "/movimentacoes", label: "Movimentações", icon: ArrowLeftRight, papeis: null },
   { to: "/simulador", label: "Simulador de Cenários", icon: FlaskConical, papeis: null },
-  { to: "/orcamento", label: "Orçamento de HC", icon: Wallet, papeis: ["admin", "diretoria", "rh", "recrutamento", "dp"] },
+  {
+    to: "/orcamento",
+    label: "Orçamento de HC",
+    icon: Wallet,
+    papeis: ["admin", "diretoria", "rh", "recrutamento", "dp"],
+  },
   { to: "/relatorios", label: "Relatórios", icon: FileBarChart, papeis: null },
-  { to: "/integracao", label: "Integração Sólides", icon: RefreshCw, papeis: ["admin", "diretoria", "rh", "dp"] },
+  {
+    to: "/integracao",
+    label: "Integração Sólides",
+    icon: RefreshCw,
+    papeis: ["admin", "diretoria", "rh", "dp"],
+  },
   { to: "/configuracoes", label: "Configurações", icon: Settings, papeis: ["admin", "rh"] },
 ] as const;
 
@@ -79,8 +89,13 @@ export function AppShell({ children }: { children: ReactNode }) {
     <SidebarProvider>
       <Sidebar collapsible="icon">
         <SidebarHeader className="px-3 py-4">
-          <Link to="/dashboard" className="flex min-w-0 items-baseline gap-2 group-data-[collapsible=icon]:hidden">
-            <span className="text-lg font-bold tracking-[0.18em] text-sidebar-foreground">FACELL</span>
+          <Link
+            to="/dashboard"
+            className="flex min-w-0 items-baseline gap-2 group-data-[collapsible=icon]:hidden"
+          >
+            <span className="text-lg font-bold tracking-[0.18em] text-sidebar-foreground">
+              FACELL
+            </span>
             <span className="truncate text-xs text-sidebar-foreground/70">Gestão de Headcount</span>
           </Link>
         </SidebarHeader>
@@ -90,7 +105,11 @@ export function AppShell({ children }: { children: ReactNode }) {
               <SidebarMenu>
                 {itens.map((m) => (
                   <SidebarMenuItem key={m.to}>
-                    <SidebarMenuButton asChild isActive={caminho.startsWith(m.to)} tooltip={m.label}>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={caminho.startsWith(m.to)}
+                      tooltip={m.label}
+                    >
                       <Link to={m.to}>
                         <m.icon />
                         <span>{m.label}</span>
@@ -110,11 +129,14 @@ export function AppShell({ children }: { children: ReactNode }) {
             {base.temDemo ? <Selo tom="roxo">Dados de demonstração (fictícios)</Selo> : null}
             {!base.orcamentoValidado ? (
               <span className="hidden sm:inline-flex">
-                <Selo tom="cinza">{base.versaoRef ? "Orçamento em proposta" : "Sem orçamento cadastrado"}</Selo>
+                <Selo tom="cinza">
+                  {base.versaoRef ? "Orçamento em proposta" : "Sem orçamento cadastrado"}
+                </Selo>
               </span>
             ) : null}
             <span className="hidden truncate text-xs text-muted-foreground lg:inline">
-              Última sincronização Sólides: {base.ultimaSincronizacao ? fmtDataHora(base.ultimaSincronizacao) : "nunca realizada"}
+              Última sincronização Sólides:{" "}
+              {base.ultimaSincronizacao ? fmtDataHora(base.ultimaSincronizacao) : "nunca realizada"}
             </span>
           </div>
           <Button variant="ghost" size="sm" asChild className="relative shrink-0">
@@ -137,7 +159,9 @@ export function AppShell({ children }: { children: ReactNode }) {
             <DropdownMenuContent align="end" className="w-64">
               <DropdownMenuLabel>
                 <div className="truncate">{sessao.nome || "Usuário"}</div>
-                <div className="truncate text-xs font-normal text-muted-foreground">{sessao.email}</div>
+                <div className="truncate text-xs font-normal text-muted-foreground">
+                  {sessao.email}
+                </div>
                 <div className="mt-1 text-xs font-normal text-muted-foreground">
                   {sessao.papeis.map((p) => rotulo(ROLE_LABEL, p)).join(", ")}
                 </div>

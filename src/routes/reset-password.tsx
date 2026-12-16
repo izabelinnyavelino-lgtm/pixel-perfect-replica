@@ -30,7 +30,9 @@ function Reset() {
 
   useEffect(() => {
     const recuperacao = window.location.hash.includes("type=recovery");
-    void supabase.auth.getSession().then(({ data }) => setPronto(recuperacao || Boolean(data.session)));
+    void supabase.auth
+      .getSession()
+      .then(({ data }) => setPronto(recuperacao || Boolean(data.session)));
   }, []);
 
   const salvar = async (e: FormEvent) => {
@@ -59,7 +61,15 @@ function Reset() {
           <>
             <div className="grid gap-1.5">
               <Label htmlFor="nova">Nova senha</Label>
-              <Input id="nova" type="password" autoComplete="new-password" minLength={8} required value={senha} onChange={(e) => setSenha(e.target.value)} />
+              <Input
+                id="nova"
+                type="password"
+                autoComplete="new-password"
+                minLength={8}
+                required
+                value={senha}
+                onChange={(e) => setSenha(e.target.value)}
+              />
             </div>
             <Button type="submit" disabled={ocupado}>
               Salvar senha

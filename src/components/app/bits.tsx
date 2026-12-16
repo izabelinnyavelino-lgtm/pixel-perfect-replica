@@ -1,7 +1,13 @@
 import type { ReactNode } from "react";
 
 import { Badge } from "@/components/ui/badge";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import type { StatusHC } from "@/lib/hc";
 import { SITUACAO_LABEL, rotulo } from "@/lib/labels";
 import { cn } from "@/lib/utils";
@@ -38,7 +44,11 @@ export function Sel({
   const atual = value === "" ? (todos ? TODOS : "") : value;
   return (
     <Select value={atual} onValueChange={(v) => onChange(v === TODOS ? "" : v)} disabled={disabled}>
-      <SelectTrigger className={cn("h-9 w-full bg-card", className)} {...(id ? { id } : {})} {...(label ? { "aria-label": label } : {})}>
+      <SelectTrigger
+        className={cn("h-9 w-full bg-card", className)}
+        {...(id ? { id } : {})}
+        {...(label ? { "aria-label": label } : {})}
+      >
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
       <SelectContent>
@@ -123,10 +133,23 @@ export function Vazio({ children }: { children: ReactNode }) {
   );
 }
 
-export function Campo({ rotulo: r, htmlFor, children, className }: { rotulo: string; htmlFor?: string; children: ReactNode; className?: string }) {
+export function Campo({
+  rotulo: r,
+  htmlFor,
+  children,
+  className,
+}: {
+  rotulo: string;
+  htmlFor?: string;
+  children: ReactNode;
+  className?: string;
+}) {
   return (
     <div className={cn("grid gap-1.5", className)}>
-      <label className="text-xs font-medium text-muted-foreground" {...(htmlFor ? { htmlFor } : {})}>
+      <label
+        className="text-xs font-medium text-muted-foreground"
+        {...(htmlFor ? { htmlFor } : {})}
+      >
         {r}
       </label>
       {children}

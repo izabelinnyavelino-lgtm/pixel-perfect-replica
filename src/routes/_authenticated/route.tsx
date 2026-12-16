@@ -1,4 +1,10 @@
-import { Outlet, createFileRoute, redirect, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
+import {
+  Outlet,
+  createFileRoute,
+  redirect,
+  useRouter,
+  type ErrorComponentProps,
+} from "@tanstack/react-router";
 
 import { AppShell, useSair } from "@/components/app/app-shell";
 import { FiltrosProvider } from "@/components/app/filtros";
@@ -10,6 +16,32 @@ import { msgErro } from "@/lib/labels";
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
+  validateSearch: (
+    s: Record<string, unknown>,
+  ): {
+    periodo?: string;
+    estado?: string;
+    regional?: string;
+    coordenador?: string;
+    loja?: string;
+    departamento?: string;
+    cargo?: string;
+    situacao?: string;
+  } => {
+    const out: Record<string, string> = {};
+    for (const k of [
+      "periodo",
+      "estado",
+      "regional",
+      "coordenador",
+      "loja",
+      "departamento",
+      "cargo",
+      "situacao",
+    ])
+      if (typeof s[k] === "string") out[k] = s[k];
+    return out;
+  },
   beforeLoad: async () => {
     const { data } = await supabase.auth.getUser();
     const user = data.user;
@@ -34,7 +66,9 @@ export const Route = createFileRoute("/_authenticated")({
   },
   component: Layout,
   pendingComponent: () => (
-    <div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">Carregando…</div>
+    <div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">
+      Carregando…
+    </div>
   ),
   errorComponent: Erro,
 });
@@ -59,8 +93,8 @@ function SemAcesso({ email }: { email: string }) {
         <p className="text-sm font-bold tracking-[0.18em] text-primary">FACELL</p>
         <h1 className="mt-3 text-xl font-semibold">Acesso aguardando liberação</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Sua conta ({email}) foi criada, mas ainda não tem um perfil de acesso. Peça a um administrador do sistema
-          para liberar o seu perfil em Configurações.
+          Sua conta ({email}) foi criada, mas ainda não tem um perfil de acesso. Peça a um
+          administrador do sistema para liberar o seu perfil em Configurações.
         </p>
         <Button className="mt-6" variant="outline" onClick={() => void sair()}>
           Sair

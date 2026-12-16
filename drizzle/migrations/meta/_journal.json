@@ -15,6 +15,13 @@
       "when": 1797363234198,
       "tag": "0001_fluxo_vinculo_posicoes_e_demo",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797425246296,
+      "tag": "0002_proteger_liberacao_inicial_e_efetivacao",
+      "breakpoints": true
     }
   ]
 }

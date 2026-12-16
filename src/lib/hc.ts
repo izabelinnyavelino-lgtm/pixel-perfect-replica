@@ -17,7 +17,11 @@ export const VAGA_STATUS_ABERTA = [
   "admissao_programada",
   "congelada",
 ];
-export const VAGA_STATUS_RECRUTAMENTO = ["em_recrutamento", "em_selecao", "aguardando_documentacao"];
+export const VAGA_STATUS_RECRUTAMENTO = [
+  "em_recrutamento",
+  "em_selecao",
+  "aguardando_documentacao",
+];
 export const MOV_STATUS_PENDENTE = [
   "aguardando_rh",
   "aguardando_diretoria",
@@ -261,7 +265,10 @@ export function totalizar(linhas: LinhaHC[]): Totais {
 export type StatusHC = "completo" | "deficit" | "excedente" | "misto" | "pendente";
 
 /** Classificação automática. Déficit e excedente nunca se compensam: se ambos existem, é "misto". */
-export function statusDe(v: { deficit: number; excedente: number }, orcamentoValidado: boolean): StatusHC {
+export function statusDe(
+  v: { deficit: number; excedente: number },
+  orcamentoValidado: boolean,
+): StatusHC {
   if (!orcamentoValidado) return "pendente";
   if (v.deficit > 0 && v.excedente > 0) return "misto";
   if (v.deficit > 0) return "deficit";
@@ -272,7 +279,14 @@ export function statusDe(v: { deficit: number; excedente: number }, orcamentoVal
 // ---------- Simulador de cenários ----------
 
 export type ItemCenario =
-  | { id: string; tipo: "admitir"; regional_id: string; loja_id: string | null; cargo_id: string; quantidade: number }
+  | {
+      id: string;
+      tipo: "admitir";
+      regional_id: string;
+      loja_id: string | null;
+      cargo_id: string;
+      quantidade: number;
+    }
   | { id: string; tipo: "desligar"; colaborador_id: string; repor: boolean }
   | {
       id: string;
@@ -282,7 +296,14 @@ export type ItemCenario =
       loja_id: string | null;
       cargo_id: string;
     }
-  | { id: string; tipo: "orcamento"; regional_id: string; loja_id: string | null; cargo_id: string; delta: number };
+  | {
+      id: string;
+      tipo: "orcamento";
+      regional_id: string;
+      loja_id: string | null;
+      cargo_id: string;
+      delta: number;
+    };
 
 export interface LinhaCenario {
   chave: string;
@@ -328,7 +349,11 @@ export function aplicarCenario(
     return l;
   };
   for (const a of linhas) {
-    const l = linha(a.regional_id === SEM ? null : a.regional_id, a.loja_id, a.cargo_id === SEM ? null : a.cargo_id);
+    const l = linha(
+      a.regional_id === SEM ? null : a.regional_id,
+      a.loja_id,
+      a.cargo_id === SEM ? null : a.cargo_id,
+    );
     l.orcadoAtual = a.orcado;
     l.orcadoProposto = a.orcado;
     l.projetadoAtual = a.projetado;
@@ -336,7 +361,10 @@ export function aplicarCenario(
   }
   for (const item of itens) {
     if (item.tipo === "admitir") {
-      linha(item.regional_id, item.loja_id, item.cargo_id).projetadoProposto += Math.max(0, item.quantidade);
+      linha(item.regional_id, item.loja_id, item.cargo_id).projetadoProposto += Math.max(
+        0,
+        item.quantidade,
+      );
     } else if (item.tipo === "orcamento") {
       const l = linha(item.regional_id, item.loja_id, item.cargo_id);
       l.orcadoProposto = Math.max(0, l.orcadoProposto + item.delta);
@@ -381,4 +409,14 @@ export function planejarSincronizacao<T extends RegistroExterno>(
     else inserir.push(r);
   }
   return { inserir, atualizar };
+}
+
+/** One closing snapshot per month: daily headcounts must never be added across different days. */
+export function fechamentoMensal<T extends { data: string }>(historico: T[]): T[] {
+  const ultimas = new Map<string,string>();
+  for (const h of historico) {
+    const mes=h.data.slice(0,7);
+    if(h.data>(ultimas.get(mes) ?? "")) ultimas.set(mes,h.data);
+  }
+  return historico.filter((h) => h.data===ultimas.get(h.data.slice(0,7)));
 }

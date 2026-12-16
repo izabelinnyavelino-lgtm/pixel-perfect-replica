@@ -85,7 +85,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "FACELL | Gestão de Headcount" },
-      { name: "description", content: "Gestão estratégica de Headcount do Grupo Facell: orçado x ativo, vagas, movimentações e cenários." },
+      {
+        name: "description",
+        content:
+          "Gestão estratégica de Headcount do Grupo Facell: orçado x ativo, vagas, movimentações e cenários.",
+      },
       { property: "og:title", content: "FACELL | Gestão de Headcount" },
       { property: "og:description", content: "Gestão estratégica de Headcount do Grupo Facell." },
       { property: "og:type", content: "website" },
@@ -94,7 +98,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,

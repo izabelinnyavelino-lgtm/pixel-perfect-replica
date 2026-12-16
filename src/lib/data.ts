@@ -73,7 +73,10 @@ export interface Base {
 export function escolherVersao(versoes: Versao[], hoje: string): Versao | null {
   const vigentes = versoes
     .filter(
-      (v) => v.status === "aprovado" && v.vigencia_inicio <= hoje && (!v.vigencia_fim || v.vigencia_fim >= hoje),
+      (v) =>
+        v.status === "aprovado" &&
+        v.vigencia_inicio <= hoje &&
+        (!v.vigencia_fim || v.vigencia_fim >= hoje),
     )
     .sort((a, b) => (b.aprovado_em ?? "").localeCompare(a.aprovado_em ?? ""));
   if (vigentes[0]) return vigentes[0];
@@ -84,19 +87,29 @@ export function escolherVersao(versoes: Versao[], hoje: string): Versao | null {
 }
 
 async function carregarBase(): Promise<Base> {
-  const [empresas, regionais, lojas, cargos, departamentos, versoes, colaboradores, vagas, movimentacoes, lotacoes] =
-    await Promise.all([
-      buscarTudo<Tables<"empresas">>("empresas"),
-      buscarTudo<Regional>("regionais"),
-      buscarTudo<Loja>("lojas"),
-      buscarTudo<Cargo>("cargos"),
-      buscarTudo<Departamento>("departamentos"),
-      buscarTudo<Versao>("orcamento_versoes"),
-      buscarTudo<Colaborador>("colaboradores", COLAB_COLS),
-      buscarTudo<Vaga>("vagas"),
-      buscarTudo<Movimentacao>("movimentacoes"),
-      buscarTudo<Lotacao>("lotacoes"),
-    ]);
+  const [
+    empresas,
+    regionais,
+    lojas,
+    cargos,
+    departamentos,
+    versoes,
+    colaboradores,
+    vagas,
+    movimentacoes,
+    lotacoes,
+  ] = await Promise.all([
+    buscarTudo<Tables<"empresas">>("empresas"),
+    buscarTudo<Regional>("regionais"),
+    buscarTudo<Loja>("lojas"),
+    buscarTudo<Cargo>("cargos"),
+    buscarTudo<Departamento>("departamentos"),
+    buscarTudo<Versao>("orcamento_versoes"),
+    buscarTudo<Colaborador>("colaboradores", COLAB_COLS),
+    buscarTudo<Vaga>("vagas"),
+    buscarTudo<Movimentacao>("movimentacoes"),
+    buscarTudo<Lotacao>("lotacoes"),
+  ]);
   const [cfg, alertas] = await Promise.all([
     supabase.from("integracao_config").select("ativa,ultima_sincronizacao").maybeSingle(),
     supabase.from("alertas").select("id", { count: "exact", head: true }).eq("status", "aberto"),

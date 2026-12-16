@@ -1,4 +1,5 @@
-import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useMemo, type ReactNode } from "react";
+import { getRouteApi } from "@tanstack/react-router";
 import { X } from "lucide-react";
 
 import { Campo, Sel } from "@/components/app/bits";
@@ -28,16 +29,36 @@ const VAZIO: Filtros = {
   situacao: "",
 };
 
-const Ctx = createContext<{ filtros: Filtros; set: (p: Partial<Filtros>) => void; limpar: () => void } | null>(null);
+const Ctx = createContext<{
+  filtros: Filtros;
+  set: (p: Partial<Filtros>) => void;
+  limpar: () => void;
+} | null>(null);
 
 /** Filtros globais: valem para todos os módulos enquanto o usuário navega. */
 export function FiltrosProvider({ children }: { children: ReactNode }) {
-  const [filtros, setFiltros] = useState<Filtros>(VAZIO);
+  const api = getRouteApi("/_authenticated");
+  const search = api.useSearch();
+  const navigate = api.useNavigate();
+  const filtros: Filtros = {
+    periodo: search.periodo ?? "6",
+    estado: search.estado ?? "",
+    regional: search.regional ?? "",
+    coordenador: search.coordenador ?? "",
+    loja: search.loja ?? "",
+    departamento: search.departamento ?? "",
+    cargo: search.cargo ?? "",
+    situacao: search.situacao ?? "",
+  };
   const valor = useMemo(
     () => ({
       filtros,
-      set: (p: Partial<Filtros>) => setFiltros((f) => ({ ...f, ...p })),
-      limpar: () => setFiltros(VAZIO),
+      set: (p: Partial<Filtros>) => {
+        void navigate({ search: (prev) => ({ ...prev, ...p }), replace: true });
+      },
+      limpar: () => {
+        void navigate({ search: VAZIO, replace: true });
+      },
     }),
     [filtros],
   );
@@ -64,10 +85,14 @@ export function filtrarBase(base: Base, f: Filtros) {
       .map((r) => r.id),
   );
   const unidade = (reg: string | null, loja: string | null, cargo: string | null) =>
-    (reg ? regs.has(reg) : semRegional) && (!f.loja || loja === f.loja) && (!f.cargo || cargo === f.cargo);
+    (reg ? regs.has(reg) : semRegional) &&
+    (!f.loja || loja === f.loja) &&
+    (!f.cargo || cargo === f.cargo);
   return {
     posicoes: base.posicoes.filter(
-      (p) => unidade(p.regional_id, p.loja_id, p.cargo_id) && (!f.departamento || p.departamento_id === f.departamento),
+      (p) =>
+        unidade(p.regional_id, p.loja_id, p.cargo_id) &&
+        (!f.departamento || p.departamento_id === f.departamento),
     ),
     colaboradores: base.colaboradores.filter(
       (c) =>
@@ -88,7 +113,9 @@ export function filtrarBase(base: Base, f: Filtros) {
 export function BarraFiltros({ base, comPeriodo = false }: { base: Base; comPeriodo?: boolean }) {
   const { filtros: f, set, limpar } = useFiltros();
   const estados = [...new Set(base.regionais.map((r) => r.estado).filter(Boolean))].sort();
-  const coordenadores = [...new Set(base.regionais.map((r) => r.coordenador ?? "").filter(Boolean))].sort();
+  const coordenadores = [
+    ...new Set(base.regionais.map((r) => r.coordenador ?? "").filter(Boolean)),
+  ].sort();
   const lojas = base.lojas.filter((l) => !f.regional || l.regional_id === f.regional);
   const ativo = Object.entries(f).some(([k, v]) => k !== "periodo" && v !== "");
   return (
@@ -109,25 +136,67 @@ export function BarraFiltros({ base, comPeriodo = false }: { base: Base; comPeri
           </Campo>
         ) : null}
         <Campo rotulo="Estado">
-          <Sel label="Estado" value={f.estado} onChange={(v) => set({ estado: v })} todos="Todos" options={estados.map((e) => ({ value: e, label: e }))} />
+          <Sel
+            label="Estado"
+            value={f.estado}
+            onChange={(v) => set({ estado: v })}
+            todos="Todos"
+            options={estados.map((e) => ({ value: e, label: e }))}
+          />
         </Campo>
         <Campo rotulo="Regional">
-          <Sel label="Regional" value={f.regional} onChange={(v) => set({ regional: v, loja: "" })} todos="Todas" options={base.regionais.map((r) => ({ value: r.id, label: r.nome }))} />
+          <Sel
+            label="Regional"
+            value={f.regional}
+            onChange={(v) => set({ regional: v, loja: "" })}
+            todos="Todas"
+            options={base.regionais.map((r) => ({ value: r.id, label: r.nome }))}
+          />
         </Campo>
         <Campo rotulo="Coordenador">
-          <Sel label="Coordenador" value={f.coordenador} onChange={(v) => set({ coordenador: v })} todos="Todos" options={coordenadores.map((c) => ({ value: c, label: c }))} />
+          <Sel
+            label="Coordenador"
+            value={f.coordenador}
+            onChange={(v) => set({ coordenador: v })}
+            todos="Todos"
+            options={coordenadores.map((c) => ({ value: c, label: c }))}
+          />
         </Campo>
         <Campo rotulo="Loja">
-          <Sel label="Loja" value={f.loja} onChange={(v) => set({ loja: v })} todos="Todas" options={lojas.map((l) => ({ value: l.id, label: l.nome }))} />
+          <Sel
+            label="Loja"
+            value={f.loja}
+            onChange={(v) => set({ loja: v })}
+            todos="Todas"
+            options={lojas.map((l) => ({ value: l.id, label: l.nome }))}
+          />
         </Campo>
         <Campo rotulo="Departamento">
-          <Sel label="Departamento" value={f.departamento} onChange={(v) => set({ departamento: v })} todos="Todos" options={base.departamentos.map((d) => ({ value: d.id, label: d.nome }))} />
+          <Sel
+            label="Departamento"
+            value={f.departamento}
+            onChange={(v) => set({ departamento: v })}
+            todos="Todos"
+            options={base.departamentos.map((d) => ({ value: d.id, label: d.nome }))}
+          />
         </Campo>
         <Campo rotulo="Cargo">
-          <Sel label="Cargo" value={f.cargo} onChange={(v) => set({ cargo: v })} todos="Todos" options={base.cargos.map((c) => ({ value: c.id, label: c.nome }))} />
+          <Sel
+            label="Cargo"
+            value={f.cargo}
+            onChange={(v) => set({ cargo: v })}
+            todos="Todos"
+            options={base.cargos.map((c) => ({ value: c.id, label: c.nome }))}
+          />
         </Campo>
         <Campo rotulo="Situação">
-          <Sel label="Situação" value={f.situacao} onChange={(v) => set({ situacao: v })} todos="Todas" options={Object.entries(SITUACAO_LABEL).map(([value, label]) => ({ value, label }))} />
+          <Sel
+            label="Situação"
+            value={f.situacao}
+            onChange={(v) => set({ situacao: v })}
+            todos="Todas"
+            options={Object.entries(SITUACAO_LABEL).map(([value, label]) => ({ value, label }))}
+          />
         </Campo>
       </div>
       {ativo ? (
